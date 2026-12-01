@@ -51,10 +51,10 @@ def partition(arr,low,high):
         else:
        
             arr[right],arr[left]=arr[left],arr[right]
-    return arr
+    return right
 
 def quick_sort(arr,low,high):
     if low<high:
-        partion(arr,low,high)
+       p=partition(arr,low,high)
         quick_sort(arr,low,p-1)
         quick_sort(arr,p+1,high)

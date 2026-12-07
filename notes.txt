@@ -61,3 +61,25 @@ those statements that allows to change the sequential execution of code
     Doubly
     Circular
     
+
+    function Dijkstra(Graph, source):
+    for each vertex v in Graph.Vertices:
+        dist[v] ← INFINITY
+        prev[v] ← UNDEFINED
+        add v to priority queue Q
+
+    dist[source] ← 0
+    update priority of source in Q to 0
+
+    while Q is not empty:
+        u ← vertex in Q with minimum dist[u]   // extract-min
+        remove u from Q
+
+        for each neighbor v of u still in Q:
+            alt ← dist[u] + weight(u, v)
+            if alt < dist[v]:
+                dist[v] ← alt
+                prev[v] ← u
+                decrease priority of v in Q to alt
+
+    return dist[], prev[]
